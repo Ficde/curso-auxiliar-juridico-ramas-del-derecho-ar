@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Ramas del derecho</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Concepto de trabajo y de Derecho del Trabajo, elementos de la relación de dependencia, características del trabajador y principales principios laborales.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Desigualdad entre trabajador y empleador, función protectoria, alcance de los principios laborales, causas de extinción del contrato y rol del preaviso e indemnizaciones.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Casos concretos de relación de dependencia, modalidades de contratación, despido sin causa, vacaciones, actuación de las ART y situaciones de seguridad social y tributarias.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Ejercicios para identificar trabajo dependiente, aplicar principios protectores, distinguir tributos, calcular prestaciones e indemnizaciones y repasar las principales ramas del Derecho.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: MÓDULO – RAMAS DEL DERECHO (según Ramas-del-derecho.pdf) ===
+const modules = {
+
+  // ===================== SÍNTESIS =====================
+  sintesis: [
+    {
+      type: 'text',
+      badge: 'Trabajo',
+      title: 'Concepto de trabajo',
+      instruction: 'Con tus palabras: ¿qué es el trabajo según el Derecho del Trabajo?',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('actividad') || v.includes('esfuerzo') || v.includes('fisico') || v.includes('físico') || v.includes('intelectual')) c++;
+        if (v.includes('bienes') || v.includes('servicios') || v.includes('producir') || v.includes('transformar la realidad')) c++;
+        return c >= 2;
+      },
+      tutor: 'Pensá en la actividad humana que produce bienes o servicios y transforma la realidad.',
+      explanation: 'El trabajo es toda actividad realizada por la persona con esfuerzo físico o intelectual que produce bienes y servicios y tiene por objeto transformar la realidad.'
+    },
+    {
+      type: 'text',
+      badge: 'Derecho del Trabajo',
+      title: 'Concepto de Derecho del Trabajo',
+      instruction: 'Explicá qué entiende el texto por Derecho del Trabajo.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('actividad licita') || v.includes('actividad lícita') || v.includes('lícita')) &&
+          (v.includes('prestada a otro') || v.includes('persona fisica') || v.includes('persona física') || v.includes('persona juridica') || v.includes('persona jurídica')) &&
+          (v.includes('remuneracion') || v.includes('remuneración') || v.includes('salario')) &&
+          (v.includes('relacion de dependencia') || v.includes('relación de dependencia') || v.includes('dependiente'))
+        );
+      },
+      tutor: 'Pensá en trabajo lícito, en relación de dependencia y a cambio de una remuneración.',
+      explanation: 'El Derecho del Trabajo se ocupa de la actividad lícita prestada a otro en relación de dependencia, a cambio de una remuneración.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Características',
+      title: 'Trabajo dependiente y trabajador',
+      instruction: 'Seleccioná características del trabajo dependiente y del trabajador.',
+      items: [
+        { text: 'Actividad lícita prestada a otro', correct: true },
+        { text: 'Trabajo siempre autónomo', correct: false },
+        { text: 'Persona física sometida a órdenes', correct: true },
+        { text: 'Trabajo sin remuneración', correct: false },
+        { text: 'Trabajo bajo riesgo de otro', correct: true }
+      ],
+      tutor: 'Pensá en la persona que trabaja en una organización ajena, bajo órdenes y riesgo de otro.',
+      explanation: 'El trabajador es una persona física que presta trabajo lícito en una organización ajena, sometido a órdenes y bajo riesgo de otro, a cambio de una remuneración.'
+    },
+    {
+      type: 'text',
+      badge: 'Dependencia',
+      title: 'Relación de dependencia y subordinación',
+      instruction: 'Explicá qué es la relación de dependencia y cómo se manifiesta la subordinación.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('dependencia') || v.includes('relacion de trabajo') || v.includes('relación de trabajo')) c++;
+        if (v.includes('subordinacion') || v.includes('subordinación')) c++;
+        if (v.includes('juridica') || v.includes('jurídica') || v.includes('tecnica') || v.includes('técnica') || v.includes('economica') || v.includes('económica')) c++;
+        return c >= 2;
+      },
+      tutor: 'Pensá en la subordinación jurídica, técnica y económica del trabajador frente al empleador.',
+      explanation: 'La relación de dependencia se caracteriza por la subordinación jurídica, técnica y económica del trabajador frente al empleador.'
+    },
+    {
+      type: 'blanks',
+      badge: 'Elementos',
+      title: 'Elementos del Derecho del Trabajo',
+      instruction: 'Completá las frases sobre los elementos principales del Derecho del Trabajo.',
+      blanks: ['libre', 'dependencia', 'remuneración'],
+      tutor: 'Pensá en trabajo humano libre y personal, subordinación y pago a cambio de la prestación.',
+      explanation: 'Los elementos principales son el trabajo humano libre y personal, la relación de dependencia y el pago de una remuneración como contraprestación.'
+    },
+    {
+      type: 'text',
+      badge: 'Ramas laborales',
+      title: 'Ramas del Derecho del Trabajo',
+      instruction: 'Nombrá y explicá brevemente las ramas del Derecho del Trabajo.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('derecho individual')) c++;
+        if (v.includes('derecho colectivo')) c++;
+        if (v.includes('derecho internacional del trabajo')) c++;
+        if (v.includes('derecho procesal') || v.includes('procedimiento') || v.includes('tribunales de trabajo')) c++;
+        return c >= 2;
+      },
+      tutor: 'Pensá en derecho individual, colectivo, internacional y procesal-administrativo del trabajo.',
+      explanation: 'El Derecho del Trabajo se divide en derecho individual, derecho colectivo, derecho internacional del trabajo y derecho procesal y administrativo laboral.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Principios',
+      title: 'Principios del Derecho del Trabajo',
+      instruction: 'Seleccioná enunciados que correspondan a principios del Derecho del Trabajo.',
+      items: [
+        { text: 'Principio protectorio', correct: true },
+        { text: 'Principio de irrenunciabilidad de derechos', correct: true },
+        { text: 'Principio de continuidad de la relación laboral', correct: true },
+        { text: 'Principio de libre despido sin consecuencias', correct: false },
+        { text: 'Principio de primacía de la realidad', correct: true }
+      ],
+      tutor: 'Recordá los principios protectorio, irrenunciabilidad, continuidad y primacía de la realidad, entre otros.',
+      explanation: 'Entre los principios del Derecho del Trabajo se destacan el protectorio, la irrenunciabilidad, la continuidad y la primacía de la realidad.'
+    },
+    {
+      type: 'text',
+      badge: 'Protectorio',
+      title: 'Principio protectorio',
+      instruction: 'Explicá en qué consiste el principio protectorio en el Derecho del Trabajo.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('principio protectorio') || v.includes('proteccion') || v.includes('protección')) &&
+          (v.includes('dignidad') || v.includes('persona humana') || v.includes('trabajador')) &&
+          (v.includes('desigualdad') || v.includes('equilibrar') || v.includes('diferencias'))
+        );
+      },
+      tutor: 'Pensá en técnicas para equilibrar la desigualdad entre trabajador y empleador.',
+      explanation: 'El principio protectorio busca proteger la dignidad del trabajador y equilibrar la desigualdad con el empleador mediante reglas más favorables al trabajador.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Reconocimiento',
+      title: 'Reconocimiento de conceptos laborales',
+      instruction: 'Marcá en verde las afirmaciones correctas sobre Derecho del Trabajo.',
+      items: [
+        { text: 'El Derecho del Trabajo regula el trabajo dependiente y remunerado', color: 'green' },
+        { text: 'Todo trabajo humano está regulado por la Ley de Contrato de Trabajo', color: 'red' },
+        { text: 'La subordinación económica es propia de la relación de dependencia', color: 'green' }
+      ],
+      tutor: 'Pensá qué trabajos quedan fuera de la Ley de Contrato de Trabajo.',
+      explanation: 'El Derecho del Trabajo regula el trabajo dependiente y remunerado, pero no todo trabajo humano se encuentra bajo la Ley de Contrato de Trabajo.'
+    },
+    {
+      type: 'text',
+      badge: 'Fin',
+      title: 'Finalidad del Derecho del Trabajo',
+      instruction: 'Explicá cuál es el fin del Derecho del Trabajo según el material.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('fin del derecho del trabajo') || v.includes('finalidad') || v.includes('objetivo')) &&
+          (v.includes('proteger la dignidad') || v.includes('dignidad de los trabajadores')) &&
+          (v.includes('igualar') || v.includes('equilibrar') || v.includes('trabajadores y empleadores') || v.includes('comienzo') || v.includes('duracion') || v.includes('finalizacion'))
+        );
+      },
+      tutor: 'Pensá en proteger la dignidad del trabajador durante todo el vínculo laboral.',
+      explanation: 'El fin del Derecho del Trabajo es proteger la dignidad de los trabajadores utilizando medios que igualen a trabajadores y empleadores desde el inicio hasta la finalización del vínculo.'
+    }
+  ],
+
+  // ===================== ANÁLISIS =====================
+  analisis: [
+    {
+      type: 'text',
+      badge: 'Desigualdad',
+      title: 'Desigualdad y función protectoria',
+      instruction: 'Analizá por qué la desigualdad entre trabajador y empleador justifica una función protectoria especial.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('desigualdad') || v.includes('desventaja')) &&
+          (v.includes('trabajador') && v.includes('empleador')) &&
+          (v.includes('proteger') || v.includes('equilibrar') || v.includes('principio protectorio') || v.includes('dignidad'))
+        );
+      },
+      tutor: 'Pensá en la diferencia de poder económico y jurídico entre las partes.',
+      explanation: 'La desigualdad económico-jurídica entre trabajador y empleador justifica la función protectoria del Derecho del Trabajo para equilibrar la relación.'
+    },
+    {
+      type: 'text',
+      badge: 'Irrenunciabilidad',
+      title: 'Irrenunciabilidad de derechos',
+      instruction: 'Explicá el sentido del principio de irrenunciabilidad de los derechos del trabajador.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('principio de irrenunciabilidad') || v.includes('irrenunciabilidad')) &&
+          (v.includes('derechos') || v.includes('normas imperativas')) &&
+          (v.includes('no puede renunciar') || v.includes('no pueden ser negociados') || v.includes('evitar renuncias forzadas'))
+        );
+      },
+      tutor: 'Pensá por qué un trabajador podría renunciar a un derecho y qué busca evitar el principio.',
+      explanation: 'El principio de irrenunciabilidad impide que el trabajador renuncie a derechos reconocidos por normas imperativas, evitando renuncias forzadas por su posición de debilidad.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Subordinación',
+      title: 'Tipos de subordinación',
+      instruction: 'Seleccioná las formas en que se manifiesta la subordinación en la relación laboral.',
+      items: [
+        { text: 'Subordinación jurídica', correct: true },
+        { text: 'Subordinación técnica', correct: true },
+        { text: 'Subordinación económica', correct: true },
+        { text: 'Subordinación recreativa', correct: false },
+        { text: 'Subordinación voluntaria sin remuneración', correct: false }
+      ],
+      tutor: 'Recordá las subordinaciones jurídica, técnica y económica del trabajador.',
+      explanation: 'La relación de dependencia se manifiesta en subordinación jurídica, técnica y económica frente al empleador.'
+    },
+    {
+      type: 'text',
+      badge: 'Continuidad',
+      title: 'Principio de continuidad',
+      instruction: 'Analizá el principio de continuidad de la relación laboral y sus efectos.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('principio de continuidad') || v.includes('continuidad de la relacion') || v.includes('continuidad de la relación')) &&
+          (v.includes('contrato por tiempo indeterminado') || v.includes('duda') || v.includes('fuente de trabajo') || v.includes('mantener el empleo'))
+        );
+      },
+      tutor: 'Pensá qué pasa cuando hay duda sobre la duración del contrato de trabajo.',
+      explanation: 'El principio de continuidad indica que ante duda debe presumirse un contrato por tiempo indeterminado, tendiendo a mantener la fuente de trabajo.'
+    },
+    {
+      type: 'blanks',
+      badge: 'Principios',
+      title: 'Funciones de los principios',
+      instruction: 'Completá las funciones de los principios del Derecho del Trabajo.',
+      blanks: ['orientadora', 'interpretadora', 'normativa', 'unificante'],
+      tutor: 'Recordá que los principios orientan al legislador, al juez, integran el derecho y preservan la unidad del sistema.',
+      explanation: 'Los principios cumplen funciones orientadora e informadora, interpretadora, normativa y unificante dentro del ordenamiento laboral.'
+    },
+    {
+      type: 'text',
+      badge: 'Realidad',
+      title: 'Primacía de la realidad',
+      instruction: 'Explicá en qué consiste el principio de primacía de la realidad en materia laboral.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('primacia de la realidad') || v.includes('primacía de la realidad')) &&
+          (v.includes('simulacion') || v.includes('fraude') || v.includes('contrato formal') || v.includes('hechos reales')) &&
+          (v.includes('prevalece la realidad') || v.includes('realidad de los hechos') || v.includes('nulo todo contrato'))
+        );
+      },
+      tutor: 'Pensá qué ocurre cuando el contrato dice una cosa pero la realidad muestra otra.',
+      explanation: 'El principio de primacía de la realidad dispone que ante discrepancia entre lo pactado y lo que ocurre en los hechos, prevalece la realidad efectiva de la relación.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Extinción',
+      title: 'Causas de extinción del contrato',
+      instruction: 'Seleccioná causas de extinción del contrato de trabajo según el material.',
+      items: [
+        { text: 'Despido sin justa causa', correct: true },
+        { text: 'Mutuo acuerdo formalizado', correct: true },
+        { text: 'Vencimiento del plazo en contrato a plazo fijo', correct: true },
+        { text: 'Desgano del trabajador sin notificación', correct: false },
+        { text: 'Cumplimiento de la obra en contratos de obra', correct: true }
+      ],
+      tutor: 'Pensá en causas según la voluntad de empleador, trabajador, ambas partes o causas ajenas.',
+      explanation: 'El contrato puede extinguirse por voluntad de las partes, por causas ajenas a ellas o por cumplimiento del plazo o de la obra.'
+    },
+    {
+      type: 'text',
+      badge: 'Preaviso',
+      title: 'Preaviso e indemnización sustitutiva',
+      instruction: 'Analizá la función del preaviso y cuándo corresponde la indemnización sustitutiva.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('preaviso')) &&
+          (v.includes('obligacion') || v.includes('obligación') || v.includes('garantia') || v.includes('garantía')) &&
+          (v.includes('notificar la extincion') || v.includes('notificar la extinción') || v.includes('evitar perjuicios') || v.includes('indemnizacion sustitutiva') || v.includes('indemnización sustitutiva'))
+        );
+      },
+      tutor: 'Pensá en el preaviso como protección bilateral frente a la ruptura intempestiva del vínculo.',
+      explanation: 'El preaviso es una obligación y garantía bilateral para notificar la extinción del contrato con anticipación; si se omite, corresponde indemnización sustitutiva.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Principios clave',
+      title: 'Principios laborales en juego',
+      instruction: 'Marcá en verde las afirmaciones correctas sobre principios del Derecho del Trabajo.',
+      items: [
+        { text: 'La irrenunciabilidad protege al trabajador de renunciar a derechos imperativos', color: 'green' },
+        { text: 'La continuidad favorece el contrato a plazo fijo frente al indeterminado', color: 'red' },
+        { text: 'La primacía de la realidad impide que la simulación contractual perjudique al trabajador', color: 'green' }
+      ],
+      tutor: 'Relacioná cada principio con la protección concreta que brinda.',
+      explanation: 'Los principios de irrenunciabilidad, continuidad y primacía de la realidad refuerzan la protección jurídica del trabajador.'
+    },
+    {
+      type: 'text',
+      badge: 'Equilibrio',
+      title: 'Equilibrio y justicia social',
+      instruction: 'Analizá cómo los principios laborales contribuyen a la justicia social.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('justicia social') || v.includes('equilibrio') || v.includes('igualar')) &&
+          (v.includes('trabajador') || v.includes('empleador')) &&
+          (v.includes('principios') || v.includes('protectorio') || v.includes('equidad') || v.includes('no discriminacion') || v.includes('no discriminación'))
+        );
+      },
+      tutor: 'Pensá en el impacto de los principios en la distribución de cargas y beneficios en la relación laboral.',
+      explanation: 'Los principios laborales tienden a equilibrar la relación trabajador-empleador y a realizar la justicia social en el ámbito del trabajo.'
+    }
+  ],
+
+  // ===================== ESCENARIOS =====================
+  escenarios: [
+    {
+      type: 'text',
+      badge: 'Caso dependencia',
+      title: 'Caso de relación de dependencia',
+      instruction: 'Describí una situación concreta de trabajo y explicá por qué configura una relación de dependencia.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('trabajo') || v.includes('empleo')) &&
+          (v.includes('ordenes') || v.includes('órdenes') || v.includes('direccion') || v.includes('dirección') || v.includes('control')) &&
+          (v.includes('remuneracion') || v.includes('remuneración') || v.includes('sueldo') || v.includes('salario')) &&
+          (v.includes('dependencia') || v.includes('subordinacion') || v.includes('subordinación'))
+        );
+      },
+      tutor: 'Pensá en alguien que trabaja bajo órdenes, con horario y salario fijados por otro.',
+      explanation: 'Hay relación de dependencia cuando se presta trabajo personal bajo órdenes y control de otro, a cambio de una remuneración.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Vínculo',
+      title: 'Identificar vínculo laboral',
+      instruction: 'Marcá en verde las afirmaciones correctas sobre vínculos laborales.',
+      items: [
+        { text: 'La subordinación jurídica indica relación de dependencia', color: 'green' },
+        { text: 'El trabajador autónomo está sometido a órdenes permanentes de un empleador', color: 'red' },
+        { text: 'La subordinación económica implica que el trabajador no asume el riesgo empresario', color: 'green' }
+      ],
+      tutor: 'Distinguí trabajo dependiente del trabajo autónomo.',
+      explanation: 'Subordinación jurídica y económica son notas propias de la relación laboral dependiente, ausentes en el trabajo autónomo.'
+    },
+    {
+      type: 'text',
+      badge: 'Contrato',
+      title: 'Contrato de trabajo y relación',
+      instruction: 'Describí un ejemplo práctico que permita diferenciar contrato de trabajo y relación de trabajo.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('contrato de trabajo') || v.includes('art 21') || v.includes('art. 21')) &&
+          (v.includes('relacion de trabajo') || v.includes('relación de trabajo') || v.includes('art 22') || v.includes('art. 22')) &&
+          (v.includes('acuerdo de voluntades') || v.includes('prestacion efectiva') || v.includes('prestación efectiva'))
+        );
+      },
+      tutor: 'Pensá en el contrato como acuerdo y en la relación como prestación efectiva de tareas.',
+      explanation: 'El contrato de trabajo es el acuerdo de voluntades, mientras que la relación de trabajo es la prestación efectiva de tareas bajo dependencia.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Modalidades',
+      title: 'Modalidades de contrato',
+      instruction: 'Seleccioná ejemplos que correspondan a modalidades de contrato de trabajo reguladas en la Ley.',
+      items: [
+        { text: 'Contrato por tiempo indeterminado con periodo de prueba', correct: true },
+        { text: 'Contrato a plazo fijo con causa objetiva y por escrito', correct: true },
+        { text: 'Contrato eventual para exigencias extraordinarias de la empresa', correct: true },
+        { text: 'Contrato sin plazo ni registro ni remuneración', correct: false },
+        { text: 'Contrato por temporada para una época determinada del año', correct: true }
+      ],
+      tutor: 'Recordá las modalidades: tiempo indeterminado, plazo fijo, eventual y temporada.',
+      explanation: 'La ley prevé diversas modalidades de contrato de trabajo según la duración y la causa objetiva.'
+    },
+    {
+      type: 'text',
+      badge: 'Despido',
+      title: 'Escenario de despido sin causa',
+      instruction: 'Planteá un caso de despido sin causa y describí qué indemnizaciones corresponderían en general.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('despido') || v.includes('extincion') || v.includes('extinción')) &&
+          (v.includes('sin causa') || v.includes('arbitrario')) &&
+          (v.includes('indemnizacion por antiguedad') || v.includes('indemnización por antigüedad') || v.includes('preaviso') || v.includes('integracion del mes') || v.includes('integración del mes'))
+        );
+      },
+      tutor: 'Pensá en preaviso (o su indemnización), indemnización por antigüedad e integración del mes de despido.',
+      explanation: 'En el despido sin causa suelen corresponder indemnización por antigüedad, sustitutiva de preaviso e integración del mes de despido, entre otros rubros.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Indemnización',
+      title: 'Reglas de indemnización',
+      instruction: 'Marcá en verde las afirmaciones correctas sobre el régimen indemnizatorio.',
+      items: [
+        { text: 'La indemnización del Art. 245 se calcula por año de antigüedad con base en la mejor remuneración normal y habitual', color: 'green' },
+        { text: 'Siempre procede la indemnización completa aunque exista justa causa', color: 'red' },
+        { text: 'La ley prevé indemnizaciones agravadas en ciertos supuestos como maternidad o matrimonio', color: 'green' }
+      ],
+      tutor: 'Relacioná cada afirmación con lo que se explica sobre indemnizaciones.',
+      explanation: 'La ley distingue entre indemnización completa, reducida y agravada según la causa de extinción del contrato.'
+    },
+    {
+      type: 'text',
+      badge: 'Vacaciones',
+      title: 'Vacaciones en un caso concreto',
+      instruction: 'Describí un caso y explicá cómo se determinarían los días de vacaciones y su pago.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('vacaciones')) &&
+          (v.includes('antiguedad') || v.includes('antigüedad') || v.includes('14 dias') || v.includes('21 dias') || v.includes('28 dias') || v.includes('35 dias')) &&
+          (v.includes('pago') || v.includes('retribucion') || v.includes('retribución') || v.includes('sueldo/25') || v.includes('dividir el sueldo por 25'))
+        );
+      },
+      tutor: 'Pensá en la antigüedad para los días y en el cálculo de la retribución por vacaciones.',
+      explanation: 'La cantidad de días de vacaciones depende de la antigüedad y su retribución se calcula sobre la remuneración habitual, dividiendo el sueldo mensual por 25.'
+    },
+    {
+      type: 'checklist',
+      badge: 'ART',
+      title: 'Obligaciones de las ART',
+      instruction: 'Seleccioná obligaciones propias de las Aseguradoras de Riesgos del Trabajo (ART).',
+      items: [
+        { text: 'Brindar prestaciones preventivas y médicas', correct: true },
+        { text: 'Fijar de manera discrecional los salarios de los trabajadores', correct: false },
+        { text: 'Evaluar periódicamente los riesgos en las empresas afiliadas', correct: true },
+        { text: 'Mantener un registro de siniestralidad por establecimiento', correct: true },
+        { text: 'Sustituir al empleador en la dirección del trabajo', correct: false }
+      ],
+      tutor: 'Revisá qué funciones cumplen las ART en el sistema de riesgos del trabajo.',
+      explanation: 'Las ART deben prevenir riesgos, brindar prestaciones y llevar registros de siniestralidad, entre otras obligaciones.'
+    },
+    {
+      type: 'text',
+      badge: 'Seguridad social',
+      title: 'Caso de seguridad social',
+      instruction: 'Describí una situación donde intervenga el Derecho de la Seguridad Social para cubrir una contingencia.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('maternidad') || v.includes('vejez') || v.includes('invalidez') || v.includes('desocupacion') || v.includes('desocupación') || v.includes('muerte') || v.includes('cargas de familia')) &&
+          (v.includes('prestacion') || v.includes('asignacion') || v.includes('asignación') || v.includes('beneficio')) &&
+          (v.includes('seguridad social') || v.includes('sistema previsional') || v.includes('sipa'))
+        );
+      },
+      tutor: 'Pensá en prestaciones por maternidad, vejez, invalidez, desempleo o cargas de familia.',
+      explanation: 'El Derecho de la Seguridad Social cubre contingencias como maternidad, vejez, invalidez o desempleo mediante prestaciones y asignaciones.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Tributario',
+      title: 'Escenario tributario básico',
+      instruction: 'Marcá en verde las afirmaciones correctas sobre Derecho Tributario.',
+      items: [
+        { text: 'El Derecho Tributario regula tributos y su recaudación', color: 'green' },
+        { text: 'Los impuestos siempre implican una contraprestación directa del Estado al contribuyente', color: 'red' },
+        { text: 'Las tasas se vinculan al costo de un servicio o aprovechamiento especial', color: 'green' }
+      ],
+      tutor: 'Diferenciá impuestos, tasas y contribuciones según su definición.',
+      explanation: 'El Derecho Tributario regula impuestos, tasas y contribuciones, cada uno con características propias.'
+    }
+  ],
+
+  // ===================== PRÁCTICA =====================
+  practica: [
+    {
+      type: 'checklist',
+      badge: 'Identificación',
+      title: 'Identificar trabajo dependiente',
+      instruction: 'Seleccioná situaciones que muestren trabajo en relación de dependencia.',
+      items: [
+        { text: 'Persona que trabaja con horario fijo bajo órdenes y cobra salario mensual', correct: true },
+        { text: 'Profesional autónomo que factura a distintos clientes sin subordinación', correct: false },
+        { text: 'Empleado que trabaja en una empresa bajo riesgo empresario ajeno', correct: true },
+        { text: 'Voluntario que colabora sin remuneración', correct: false },
+        { text: 'Trabajador que presta servicios a una sola empresa a cambio de sueldo y bajo control', correct: true }
+      ],
+      tutor: 'Buscá subordinación, remuneración y trabajo por cuenta ajena.',
+      explanation: 'El trabajo dependiente se reconoce por la subordinación y el pago de una remuneración bajo riesgo de otro.'
+    },
+    {
+      type: 'text',
+      badge: 'Aplicación principios',
+      title: 'Aplicar el principio protectorio',
+      instruction: 'Aplicá el principio protectorio a un caso donde dos normas parezcan aplicables al trabajador.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('principio protectorio') || v.includes('norma mas favorable') || v.includes('norma más favorable') || v.includes('in dubio pro operario') || v.includes('condicion mas beneficiosa') || v.includes('condición más beneficiosa')) &&
+          (v.includes('trabajador') || v.includes('empleador')) &&
+          (v.includes('elegir la norma') || v.includes('aplicar la mas favorable') || v.includes('aplicar la más favorable'))
+        );
+      },
+      tutor: 'Pensá en in dubio pro operario, norma más favorable o condición más beneficiosa.',
+      explanation: 'El principio protectorio se aplica escogiendo la interpretación o norma más favorable al trabajador entre varias posibles.'
+    },
+    {
+      type: 'blanks',
+      badge: 'Clasificación',
+      title: 'Trabajo autónomo y dependiente',
+      instruction: 'Completá las frases para diferenciar trabajo autónomo y dependiente.',
+      blanks: ['subordinación', 'riesgo', 'remuneración'],
+      tutor: 'Pensá quién asume el riesgo, quién recibe remuneración y si hay subordinación.',
+      explanation: 'En el trabajo dependiente hay subordinación y el empleador asume el riesgo empresario, pagando una remuneración al trabajador.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Vacaciones',
+      title: 'Uso correcto de vacaciones',
+      instruction: 'Marcá en verde las afirmaciones correctas sobre vacaciones anuales.',
+      items: [
+        { text: 'Las vacaciones se calculan en días corridos y dependen de la antigüedad', color: 'green' },
+        { text: 'Las vacaciones pueden ser siempre reemplazadas por dinero', color: 'red' },
+        { text: 'El empleador debe comunicar su otorgamiento con anticipación', color: 'green' }
+      ],
+      tutor: 'Recordá días corridos, antigüedad y prohibición de compensar en dinero, salvo extinción.',
+      explanation: 'Las vacaciones son un descanso obligatorio vinculado a la antigüedad, y su otorgamiento requiere comunicación previa.'
+    },
+    {
+      type: 'text',
+      badge: 'Caso ART',
+      title: 'Actuación de la ART en un accidente',
+      instruction: 'Describí un accidente de trabajo y explicá qué debe hacer la ART.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('accidente de trabajo') || v.includes('enfermedad profesional')) &&
+          (v.includes('prestaciones medicas') || v.includes('prestaciones médicas') || v.includes('prestaciones dinerarias') || v.includes('asistencia') || v.includes('reparar los daños')) &&
+          (v.includes('art') || v.includes('aseguradora de riesgos de trabajo'))
+        );
+      },
+      tutor: 'Pensá en prestaciones médicas, dinerarias y acciones de prevención.',
+      explanation: 'Ante un accidente de trabajo, la ART debe brindar prestaciones médicas, dinerarias y asistir en la prevención de nuevos riesgos.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Seguridad social',
+      title: 'Prestaciones de seguridad social',
+      instruction: 'Seleccioná prestaciones propias del Derecho de la Seguridad Social.',
+      items: [
+        { text: 'Jubilación ordinaria', correct: true },
+        { text: 'Pensión por fallecimiento', correct: true },
+        { text: 'Asignación por hijo', correct: true },
+        { text: 'Honorarios profesionales del abogado', correct: false },
+        { text: 'Seguro de desempleo', correct: true }
+      ],
+      tutor: 'Revisá las prestaciones del SIPA y de las asignaciones familiares.',
+      explanation: 'La seguridad social incluye jubilaciones, pensiones, asignaciones familiares y seguros como el de desempleo.'
+    },
+    {
+      type: 'text',
+      badge: 'Impuestos',
+      title: 'Ejemplo de impuesto',
+      instruction: 'Dá un ejemplo de impuesto y explicá por qué cumple con la definición dada.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('impuesto')) &&
+          (v.includes('prestacion en dinero') || v.includes('prestación en dinero') || v.includes('prestacion pecuniaria') || v.includes('prestación pecuniaria')) &&
+          (v.includes('estado') || v.includes('ente publico') || v.includes('ente público')) &&
+          (v.includes('hecho imponible') || v.includes('situaciones consideradas por la ley'))
+        );
+      },
+      tutor: 'Pensá en un tributo que el Estado exige sin una contraprestación directa.',
+      explanation: 'Un impuesto es una prestación en dinero exigida por el Estado a quienes realicen el hecho imponible definido por la ley, sin contraprestación directa.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Tributos',
+      title: 'Diferencias entre tributos',
+      instruction: 'Marcá en verde las afirmaciones correctas sobre impuestos, tasas y contribuciones.',
+      items: [
+        { text: 'El impuesto no tiene contraprestación directa', color: 'green' },
+        { text: 'La tasa se vincula a un servicio o aprovechamiento especial', color: 'green' },
+        { text: 'La contribución especial se relaciona con beneficios derivados de obras o actividades estatales', color: 'green' }
+      ],
+      tutor: 'Ubicá cada tributo según su hecho imponible y contraprestación.',
+      explanation: 'Impuestos, tasas y contribuciones se diferencian por la existencia de servicio o beneficio especial y por la forma del hecho imponible.'
+    },
+    {
+      type: 'text',
+      badge: 'Caso despido',
+      title: 'Aplicar el régimen indemnizatorio',
+      instruction: 'Planteá un caso de despido sin causa de un trabajador con varios años de antigüedad y explicá qué indemnizaciones corresponderían.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('despido sin causa') || v.includes('despido injustificado') || v.includes('despido arbitrario')) &&
+          (v.includes('antiguedad') || v.includes('antigüedad')) &&
+          (v.includes('indemnizacion por antiguedad') || v.includes('indemnización por antigüedad') || v.includes('preaviso') || v.includes('integracion del mes') || v.includes('integración del mes'))
+        );
+      },
+      tutor: 'Usá el Art. 245 para pensar la indemnización por antigüedad y agregá preaviso e integración si corresponden.',
+      explanation: 'En el despido sin causa se aplican las reglas del Art. 245 para la indemnización por antigüedad, además del preaviso e integración del mes de despido cuando corresponda.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Integrador',
+      title: 'Revisión general de las ramas',
+      instruction: 'Seleccioná afirmaciones correctas sobre las ramas del Derecho vistas en el material.',
+      items: [
+        { text: 'El Derecho del Trabajo protege el trabajo dependiente y su relación con el empleador', correct: true },
+        { text: 'El Derecho Penal define delitos, penas y medidas de seguridad', correct: true },
+        { text: 'El Derecho de la Seguridad Social cubre contingencias como vejez, invalidez y desempleo', correct: true },
+        { text: 'El Derecho Tributario regula únicamente relaciones laborales', correct: false },
+        { text: 'Las ramas del Derecho se vinculan con distintos tipos de relaciones y finalidades', correct: true }
+      ],
+      tutor: 'Repasá las unidades: laboral, penal, seguridad social y tributario.',
+      explanation: 'Las ramas laboral, penal, de la seguridad social y tributaria regulan distintos tipos de relaciones y protegen diversos bienes jurídicos.'
+    }
+  ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
